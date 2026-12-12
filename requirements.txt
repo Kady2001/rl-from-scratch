@@ -5,4 +5,3 @@ torch==2.14.1+cu130  # neural network + autograd cho deep RL (DQN, PPO, SAC, ...
                      # ghim "+cu130" để pip không lấy nhầm bản chỉ-CPU mới hơn trên PyPI
 matplotlib   # vẽ learning curve, vẽ GridWorld và đường đi của agent
 gymnasium    # env CartPole-v1
-pytest       # viết test cho các environment
