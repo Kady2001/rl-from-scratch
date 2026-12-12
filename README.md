@@ -23,6 +23,7 @@ python lessons/02_reinforce/plot.py
 python lessons/03_value_iteration/value_iteration.py
 python lessons/04_policy_iteration/policy_iteration.py
 python lessons/05_linear_programming/linear_programming.py
+python lessons/06_maxent_irl/maxent.py --seed 0
 ```
 
 ## Kết quả (trung bình 3 seed)
@@ -42,3 +43,4 @@ python lessons/05_linear_programming/linear_programming.py
 | [03](lessons/03_value_iteration/) | Value Iteration | 30 vòng, V*(S) = 0.491 |
 | [04](lessons/04_policy_iteration/) | Policy Iteration | 3 vòng, V và π khớp Value Iteration |
 | [05](lessons/05_linear_programming/) | Linear Programming | 1 LP (48 ràng buộc), V và π khớp Value Iteration |
+| [06](lessons/06_maxent_irl/) | MaxEnt IRL | π từ reward học được trùng chuyên gia 26/27 ô (3 seed) |
