@@ -4,6 +4,7 @@ import sys
 import time
 from pathlib import Path
 
+import gymnasium as gym
 import numpy as np
 import torch
 
@@ -12,7 +13,6 @@ sys.path.insert(0, str(ROOT))
 
 from common.nn import MLP, huber_loss  # noqa: E402
 from common.optim import Adam, clip_grad_norm  # noqa: E402
-from rl_envs import CartPole  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parent / "results"
 
@@ -67,7 +67,7 @@ def compute_td_target(rewards, next_obs, terminated, q_net, target_net, gamma, d
 
 @torch.no_grad()
 def evaluate(q_net, n_episodes, gamma, device="cpu", seed_offset=10_000):
-    env = CartPole()
+    env = gym.make("CartPole-v1")
     returns, q_preds, q_trues = [], [], []
     for ep in range(n_episodes):
         obs, _ = env.reset(seed=seed_offset + ep)
@@ -97,7 +97,8 @@ def train(args, algo, seed):
     rng = np.random.default_rng(seed)
     device = args.device
 
-    env = CartPole()
+    env = gym.make("CartPole-v1")
+    env.action_space.seed(seed + 1)
     obs_dim = env.observation_space.shape[0]
     n_actions = env.action_space.n
     sizes = [obs_dim, args.hidden, args.hidden, n_actions]

@@ -4,5 +4,5 @@ numpy        # tính toán mảng, dùng cho thuật toán dạng bảng (Bandit
 torch==2.14.1+cu130  # neural network + autograd cho deep RL (DQN, PPO, SAC, ...)
                      # ghim "+cu130" để pip không lấy nhầm bản chỉ-CPU mới hơn trên PyPI
 matplotlib   # vẽ learning curve, vẽ GridWorld và đường đi của agent
-gymnasium    # KHÔNG dùng làm env chính, chỉ để kiểm tra API env tự viết và benchmark (Pendulum-v1)
+gymnasium    # env CartPole-v1
 pytest       # viết test cho các environment

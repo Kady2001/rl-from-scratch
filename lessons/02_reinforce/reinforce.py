@@ -4,6 +4,7 @@ import sys
 import time
 from pathlib import Path
 
+import gymnasium as gym
 import numpy as np
 import torch
 
@@ -12,7 +13,6 @@ sys.path.insert(0, str(ROOT))
 
 from common.nn import MLP, log_softmax  # noqa: E402
 from common.optim import Adam  # noqa: E402
-from rl_envs import CartPole  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parent / "results"
 
@@ -49,7 +49,7 @@ def returns_to_go(rewards, gamma):
 
 @torch.no_grad()
 def evaluate(policy, n_episodes, seed_offset=10_000):
-    env = CartPole()
+    env = gym.make("CartPole-v1")
     returns = []
     for ep in range(n_episodes):
         obs, _ = env.reset(seed=seed_offset + ep)
@@ -68,7 +68,7 @@ def train(args, seed):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
 
-    env = CartPole()
+    env = gym.make("CartPole-v1")
     obs_dim = env.observation_space.shape[0]
     n_actions = env.action_space.n
     policy = MLP([obs_dim, args.hidden, args.hidden, n_actions], seed=seed)
