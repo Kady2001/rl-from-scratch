@@ -1,0 +1,12 @@
+# Thư viện cho dự án LearnLV: học Reinforcement Learning từ con số 0
+# Cài đặt:  .venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Lấy PyTorch bản GPU (CUDA 13.0) từ kho của PyTorch; các gói còn lại vẫn lấy từ PyPI
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+numpy        # tính toán mảng, dùng cho thuật toán dạng bảng (Bandit, DP, MC, TD)
+torch==2.14.1+cu130  # neural network + autograd cho deep RL (DQN, PPO, SAC, ...)
+                     # ghim "+cu130" để pip không lấy nhầm bản chỉ-CPU mới hơn trên PyPI
+matplotlib   # vẽ learning curve, vẽ GridWorld và đường đi của agent
+gymnasium    # KHÔNG dùng làm env chính, chỉ để kiểm tra API env tự viết và benchmark (Pendulum-v1)
+pytest       # viết test cho các environment

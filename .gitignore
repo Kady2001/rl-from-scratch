@@ -1,0 +1,22 @@
+# Python virtual environment (tạo lại bằng requirements.txt)
+.venv/
+
+# File biên dịch của Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Kết quả huấn luyện: log, biểu đồ, model (sinh lại được khi chạy code)
+results/
+runs/
+*.pt
+*.pth
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor / hệ điều hành
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
