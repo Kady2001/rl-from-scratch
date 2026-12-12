@@ -3,11 +3,10 @@
 Cài đặt các thuật toán Reinforcement Learning từ con số 0, từng bước một, để hiểu
 lý thuyết được biến thành code như thế nào.
 
-- **Environment tự viết** (`rl_envs/`), API giống Gymnasium nhưng không phụ thuộc thư viện nào ngoài NumPy.
-- **Neural network tự viết** (`common/`): lớp Linear, ReLU, log-softmax, Huber loss, Adam, gradient clipping.
+- **Environment** (`rl_envs/`), API giống Gymnasium nhưng không phụ thuộc thư viện nào ngoài NumPy.
+- **Neural network** (`common/`): lớp Linear, ReLU, log-softmax, Huber loss, Adam, gradient clipping.
   PyTorch chỉ được dùng cho tensor và autograd, không dùng `torch.nn` / `torch.optim`.
-  Phần tự viết được kiểm chứng bằng cách so với PyTorch trong `tests/`.
-- **Mỗi thuật toán một thư mục** (`lessons/`), một file tự chứa toàn bộ thuật toán,
+- **Mỗi thuật toán một thư mục** (`lessons/`), một file chứa toàn bộ thuật toán,
   kèm README (lệnh chạy, kết quả).
 
 ## Lộ trình
@@ -24,7 +23,7 @@ lý thuyết được biến thành code như thế nào.
 python -m venv .venv
 .venv\Scripts\activate            # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
-python -m pytest tests            # kiểm tra env và các lớp tự viết
+python -m pytest tests            # kiểm tra env và các lớp 
 ```
 
 ## Cấu trúc
@@ -33,7 +32,7 @@ python -m pytest tests            # kiểm tra env và các lớp tự viết
 rl_envs/      environment: core.py (Space, Env), point_nav.py, cartpole.py
 common/       nn.py (Linear, MLP, log_softmax, Huber), optim.py (Adam, clip_grad_norm)
 lessons/      mỗi thuật toán một thư mục: code + README + đồ thị
-tests/        kiểm tra env và so sánh phần tự viết với PyTorch
+tests/        kiểm tra env và so sánh với PyTorch
 ```
 
 ## Environment: PointNav 2D
