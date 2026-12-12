@@ -1,6 +1,6 @@
 import torch
 
-from common.nn import MLP, Linear, huber_loss
+from common.nn import MLP, Linear, huber_loss, log_softmax
 from common.optim import Adam, clip_grad_norm
 
 
@@ -59,3 +59,13 @@ def test_copy_from():
     b.copy_from(a)
     x = torch.randn(5, 3)
     torch.testing.assert_close(a(x), b(x))
+
+
+def test_log_softmax_matches_torch():
+    x = (torch.randn(16, 5) * 50).requires_grad_()
+    x2 = x.detach().clone().requires_grad_()
+    ours, ref = log_softmax(x), torch.log_softmax(x2, dim=-1)
+    torch.testing.assert_close(ours, ref)
+    (ours * torch.arange(5)).sum().backward()
+    (ref * torch.arange(5)).sum().backward()
+    torch.testing.assert_close(x.grad, x2.grad)

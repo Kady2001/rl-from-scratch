@@ -45,6 +45,11 @@ class MLP:
                 p.copy_(q)
 
 
+def log_softmax(x):
+    m = x.max(dim=-1, keepdim=True).values.detach()
+    return x - m - (x - m).exp().sum(dim=-1, keepdim=True).log()
+
+
 def huber_loss(pred, target, delta=1.0):
     err = pred - target
     abs_err = err.abs()
