@@ -8,13 +8,14 @@ lý thuyết được biến thành code như thế nào.
   PyTorch chỉ được dùng cho tensor và autograd, không dùng `torch.nn` / `torch.optim`.
   Phần tự viết được kiểm chứng bằng cách so với PyTorch trong `tests/`.
 - **Mỗi thuật toán một thư mục** (`lessons/`), một file tự chứa toàn bộ thuật toán,
-  kèm README giải thích công thức và đối chiếu công thức với từng dòng code.
+  kèm README (lệnh chạy, kết quả).
 
 ## Lộ trình
 
 | # | Thuật toán | Trạng thái |
 |---|---|---|
-| 01 | [DQN / Double DQN](lessons/01_dqn/) | ✅ |
+| 01 | [DQN / Double DQN (PointNav)](lessons/01_dqn/) | ✅ |
+| 01b | [DQN / Double DQN (CartPole)](lessons/01_dqn_cartpole/) | ✅ |
 | 02 | REINFORCE | ⏳ |
 
 ## Cài đặt
@@ -29,7 +30,7 @@ python -m pytest tests            # kiểm tra env và các lớp tự viết
 ## Cấu trúc
 
 ```
-rl_envs/      environment: core.py (Space, Env), point_nav.py
+rl_envs/      environment: core.py (Space, Env), point_nav.py, cartpole.py
 common/       nn.py (Linear, MLP, Huber), optim.py (Adam, clip_grad_norm)
 lessons/      mỗi thuật toán một thư mục: code + README + đồ thị
 tests/        kiểm tra env và so sánh phần tự viết với PyTorch
@@ -50,6 +51,12 @@ Mốc tham chiếu trên 20 đích đánh giá:
 |---|---|---|---|
 | Random | ~8% | ~ −0.6 | ~193 |
 | Bộ điều khiển viết tay (PD) | 100% | 19.24 | 22.5 |
+
+## Environment: CartPole
+
+`rl_envs/cartpole.py`: bài toán xe đẩy giữ con lắc (Barto et al., 1983), cùng thông số và phương trình
+với Gymnasium `CartPole-v1` (2 action, observation 4 chiều, +1 mỗi bước, tối đa 500 bước).
+`tests/test_cartpole.py` kiểm tra hai bản cho kết quả giống hệt nhau ở từng bước.
 
 ## Ghi chú về CPU và GPU
 
