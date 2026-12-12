@@ -1,10 +1,3 @@
-"""
-Vẽ learning curve so sánh DQN và Double DQN (trung bình ± độ lệch chuẩn qua các seed).
-
-Chạy sau khi train:  python lessons/01_dqn/plot.py
-Kết quả:             lessons/01_dqn/learning_curve.png
-"""
-
 import csv
 from collections import defaultdict
 from pathlib import Path
@@ -24,7 +17,6 @@ INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 
 
 def load(algo):
-    """Đọc mọi file <algo>_seed*.csv -> dict cột -> mảng (n_seeds, n_points)."""
     runs = []
     for path in sorted(RESULTS.glob(f"{algo}_seed*.csv")):
         with open(path) as f:
@@ -32,7 +24,7 @@ def load(algo):
         runs.append({k: np.array([float(r[k]) for r in rows]) for k in rows[0]})
     if not runs:
         return None
-    n = min(len(r["step"]) for r in runs)  # cắt về cùng độ dài nếu có run chưa xong
+    n = min(len(r["step"]) for r in runs)
     out = defaultdict(list)
     for r in runs:
         for k, v in r.items():
@@ -88,7 +80,6 @@ def main():
     fig.savefig(out, dpi=120, facecolor="white")
     print("đã lưu", out)
 
-    # Bảng tóm tắt giá trị cuối cùng (trung bình qua seed)
     print(f"\n{'thuật toán':<12}{'tới đích':>10}{'return':>9}{'số bước':>9}{'Q dự đoán':>11}{'Q thật':>9}{'lệch':>8}")
     for algo, (d, _) in data.items():
         last = {k: v[:, -1].mean() for k, v in d.items()}
@@ -99,5 +90,5 @@ def main():
 if __name__ == "__main__":
     import sys
 
-    sys.stdout.reconfigure(encoding="utf-8")  # console Windows mặc định không in được tiếng Việt
+    sys.stdout.reconfigure(encoding="utf-8")
     main()

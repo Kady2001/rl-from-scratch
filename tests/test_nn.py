@@ -1,9 +1,3 @@
-"""
-Kiểm chứng phần tự viết bằng cách so với cài đặt có sẵn của PyTorch.
-torch.nn / torch.optim CHỈ được dùng ở đây, làm "đáp án" để chấm code tự viết.
-Chạy:  python -m pytest tests
-"""
-
 import torch
 
 from common.nn import MLP, Linear, huber_loss
@@ -15,7 +9,7 @@ def test_linear_matches_torch():
     ours = Linear(4, 3)
     ref = torch.nn.Linear(4, 3)
     with torch.no_grad():
-        ref.weight.copy_(ours.W.T)  # nn.Linear lưu W dạng (out, in) nên phải chuyển vị
+        ref.weight.copy_(ours.W.T)  # nn.Linear lưu W dạng (out, in)
         ref.bias.copy_(ours.b)
     x = torch.randn(8, 4)
     ours(x).sum().backward()
@@ -35,7 +29,7 @@ def test_huber_matches_smooth_l1():
 def test_adam_matches_torch():
     torch.manual_seed(0)
     ours = MLP([3, 16, 2], seed=0)
-    ref = MLP([3, 16, 2], seed=0)  # cùng seed -> cùng trọng số ban đầu
+    ref = MLP([3, 16, 2], seed=0)
     opt_ours = Adam(ours.parameters(), lr=1e-2)
     opt_ref = torch.optim.Adam(ref.parameters(), lr=1e-2)
     for _ in range(20):

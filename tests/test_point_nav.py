@@ -1,5 +1,3 @@
-"""Kiểm tra env PointNav: đúng API, tái lập được theo seed, cờ kết thúc đúng."""
-
 import numpy as np
 
 from rl_envs import PointNav
@@ -32,28 +30,27 @@ def test_same_seed_same_episode():
 
 
 def test_truncated_at_max_steps():
-    env = PointNav(max_steps=10, goal_radius=0.0)  # bán kính 0 -> không bao giờ tới đích
+    env = PointNav(max_steps=10, goal_radius=0.0)
     env.reset(seed=0)
     for t in range(10):
         _, _, term, trunc, _ = env.step(0)
         assert not term
-        assert trunc == (t == 9)  # chỉ truncated ở đúng bước thứ 10
+        assert trunc == (t == 9)
 
 
 def test_terminated_when_reaching_goal():
     env = PointNav()
     env.reset(seed=0)
-    env.goal = env.pos + np.array([0.15, 0.0], dtype=np.float32)  # đặt đích ngay bên phải
+    env.goal = env.pos + np.array([0.15, 0.0], dtype=np.float32)
     for _ in range(20):
-        _, r, term, trunc, info = env.step(1)  # đẩy +x
+        _, r, term, trunc, info = env.step(1)
         if term:
             break
     assert term and info["is_success"] and not trunc
-    assert r > env.goal_reward - 1  # bước cuối nhận thưởng tới đích
+    assert r > env.goal_reward - 1
 
 
 def test_standing_still_gives_no_free_reward():
-    # Đứng yên thì chỉ bị phạt bước: không "ăn điểm" nhờ shaping (lỗi đã gặp khi thiết kế)
     env = PointNav()
     env.reset(seed=0)
     _, r, *_ = env.step(0)

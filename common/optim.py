@@ -1,42 +1,25 @@
-"""
-Optimizer tự viết (thay cho torch.optim).
-"""
-
 import torch
 
 
 class Adam:
-    """
-    Adam (Kingma & Ba, 2015). Với mỗi tham số θ có đạo hàm g:
-        m ← β1·m + (1 − β1)·g          trung bình động của gradient   (quán tính / momentum)
-        v ← β2·v + (1 − β2)·g²         trung bình động của gradient²  (độ lớn gradient)
-        m̂ = m / (1 − β1^t)             hiệu chỉnh độ lệch: m, v khởi tạo = 0 nên
-        v̂ = v / (1 − β2^t)             những bước đầu bị kéo về 0, chia để bù lại
-        θ ← θ − lr · m̂ / (√v̂ + ε)
-
-    Ý nghĩa: mỗi tham số có một "learning rate riêng" lr/√v̂. Tham số có gradient
-    lớn thì bước nhỏ lại, tham số có gradient nhỏ thì bước lớn hơn.
-    """
-
     def __init__(self, params, lr=1e-3, betas=(0.9, 0.999), eps=1e-8):
         self.params = list(params)
         self.lr = lr
         self.beta1, self.beta2 = betas
         self.eps = eps
         self.t = 0
-        self.m = [torch.zeros_like(p) for p in self.params]
-        self.v = [torch.zeros_like(p) for p in self.params]
+        self.m = [torch.zeros_like(p) for p in self.params]  # moment bậc 1 (trung bình gradient)
+        self.v = [torch.zeros_like(p) for p in self.params]  # moment bậc 2 (trung bình gradient²)
 
     def zero_grad(self):
-        # autograd CỘNG DỒN gradient vào p.grad -> phải xoá trước mỗi lần backward
         for p in self.params:
             p.grad = None
 
-    @torch.no_grad()  # bản thân bước cập nhật không cần tính đạo hàm
+    @torch.no_grad()
     def step(self):
         self.t += 1
-        bc1 = 1 - self.beta1**self.t
-        bc2 = 1 - self.beta2**self.t
+        bc1 = 1 - self.beta1**self.t  # hệ số hiệu chỉnh độ lệch (bias correction) của m
+        bc2 = 1 - self.beta2**self.t  # hệ số hiệu chỉnh độ lệch của v
         for p, m, v in zip(self.params, self.m, self.v):
             if p.grad is None:
                 continue
@@ -50,11 +33,6 @@ class Adam:
 
 @torch.no_grad()
 def clip_grad_norm(params, max_norm):
-    """
-    Nếu chuẩn L2 của TOÀN BỘ gradient > max_norm thì co gradient lại cho chuẩn = max_norm
-    (giữ nguyên hướng, chỉ giảm độ dài). Chặn các bước cập nhật quá lớn bất thường.
-    Trả về chuẩn gốc để ghi log.
-    """
     grads = [p.grad for p in params if p.grad is not None]
     total_norm = torch.sqrt(sum((g**2).sum() for g in grads))
     scale = max_norm / (total_norm + 1e-6)
