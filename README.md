@@ -21,6 +21,7 @@ python lessons/02_reinforce/reinforce.py --seeds 0 1 2
 python lessons/02_reinforce/plot.py
 
 python lessons/03_value_iteration/value_iteration.py
+python lessons/04_policy_iteration/policy_iteration.py
 ```
 
 ## Kết quả (trung bình 3 seed)
@@ -38,3 +39,4 @@ python lessons/03_value_iteration/value_iteration.py
 | Bài | Thuật toán | Kết quả |
 |---|---|---|
 | [03](lessons/03_value_iteration/) | Value Iteration | 30 vòng, V*(S) = 0.491 |
+| [04](lessons/04_policy_iteration/) | Policy Iteration | 3 vòng, V và π khớp Value Iteration |
