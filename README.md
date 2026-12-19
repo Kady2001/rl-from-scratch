@@ -24,6 +24,8 @@ python lessons/03_value_iteration/value_iteration.py
 python lessons/04_policy_iteration/policy_iteration.py
 python lessons/05_linear_programming/linear_programming.py
 python lessons/06_maxent_irl/maxent.py --seed 0
+
+python lessons/07_trpo/trpo_cartpole.py
 ```
 
 ## Kết quả (trung bình 3 seed)
@@ -35,6 +37,7 @@ python lessons/06_maxent_irl/maxent.py --seed 0
 | [01b](lessons/01_dqn_cartpole/) | DQN | CartPole | 252.3 / 500 | 2/3 |
 | [01b](lessons/01_dqn_cartpole/) | Double DQN | CartPole | 487.0 / 500 | 3/3 |
 | [02](lessons/02_reinforce/) | REINFORCE | CartPole | 381.5 / 500 | 3/3 |
+| [07](lessons/07_trpo/) | TRPO (policy tuyến tính) | CartPole | 456.2 / 500 (ngẫu nhiên: 21.0) | 2/3 |
 
 ## Kết quả dạng bảng (GridWorld 3×4, noise 0.2, γ 0.9)
 
