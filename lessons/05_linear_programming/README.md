@@ -2,8 +2,9 @@
 
 ```bash
 python lessons/05_linear_programming/linear_programming.py
-python lessons/05_linear_programming/linear_programming.py --noise 0.2 --gamma 0.9 --living-reward -0.04
 ```
+
+Đổi `NOISE`, `GAMMA`, `LIVING_REWARD` đầu file để thử cấu hình khác.
 
 GridWorld 3×4 (12 biến, 48 ràng buộc, HiGHS), so với Value Iteration:
 
