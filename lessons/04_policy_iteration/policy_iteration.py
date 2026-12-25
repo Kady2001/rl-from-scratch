@@ -1,4 +1,3 @@
-import argparse
 import sys
 from pathlib import Path
 
@@ -8,6 +7,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from rl_envs.gridworld import GridWorld  # noqa: E402
+
+NOISE = 0.2
+GAMMA = 0.9
+LIVING_REWARD = 0.0
 
 
 def evaluate_policy(P, R, gamma, pi):
@@ -28,19 +31,14 @@ def policy_iteration(P, R, gamma, max_iter=1000):
     return V, pi, k
 
 
-def parse_args():
-    p = argparse.ArgumentParser()
-    p.add_argument("--noise", type=float, default=0.2)
-    p.add_argument("--gamma", type=float, default=0.9)
-    p.add_argument("--living-reward", type=float, default=0.0)
-    return p.parse_args()
-
-
-if __name__ == "__main__":
+def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    args = parse_args()
-    env = GridWorld(noise=args.noise, gamma=args.gamma, living_reward=args.living_reward)
+    env = GridWorld(noise=NOISE, gamma=GAMMA, living_reward=LIVING_REWARD)
     V, pi, iters = policy_iteration(env.P, env.R, env.gamma)
     print(f"iterations: {iters}")
     env.render_values(V, "V*")
     env.render_policy(pi, "pi*")
+
+
+if __name__ == "__main__":
+    main()

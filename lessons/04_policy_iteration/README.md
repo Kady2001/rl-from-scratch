@@ -2,8 +2,9 @@
 
 ```bash
 python lessons/04_policy_iteration/policy_iteration.py
-python lessons/04_policy_iteration/policy_iteration.py --noise 0.2 --gamma 0.9 --living-reward -0.04
 ```
+
+Đổi `NOISE`, `GAMMA`, `LIVING_REWARD` đầu file để thử cấu hình khác.
 
 GridWorld 3×4, so với Value Iteration:
 
