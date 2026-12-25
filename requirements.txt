@@ -5,3 +5,4 @@ torch==2.14.1+cu130  # neural network + autograd cho deep RL (DQN, REINFORCE, PP
                      # ghim "+cu130" để pip không lấy nhầm bản chỉ-CPU mới hơn trên PyPI
 gymnasium    # env CartPole-v1
 scipy        # linprog cho bài Linear Programming
+matplotlib   # cửa sổ theo dõi kết quả khi đang chạy (bài DQN)
