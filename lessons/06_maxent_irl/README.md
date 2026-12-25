@@ -1,8 +1,10 @@
 # 06. MaxEnt IRL (GridWorld)
 
 ```bash
-python lessons/06_maxent_irl/maxent.py --seed 0
+python lessons/06_maxent_irl/maxent.py
 ```
+
+Đổi `SEED` đầu file để chạy seed khác.
 
 GridWorld 3×4, 200 quỹ đạo chuyên gia (π* từ Value Iteration), horizon 20, 500 vòng, lr 0.5:
 

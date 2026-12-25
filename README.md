@@ -19,7 +19,7 @@ python lessons/02_reinforce/plot.py
 python lessons/03_value_iteration/value_iteration.py
 python lessons/04_policy_iteration/policy_iteration.py
 python lessons/05_linear_programming/linear_programming.py
-python lessons/06_maxent_irl/maxent.py --seed 0
+python lessons/06_maxent_irl/maxent.py
 
 python lessons/07_trpo/trpo_cartpole.py
 python lessons/08_ppo/ppo_clip_cartpole.py

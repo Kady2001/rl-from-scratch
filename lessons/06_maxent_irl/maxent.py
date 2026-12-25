@@ -1,4 +1,3 @@
-import argparse
 import sys
 from pathlib import Path
 
@@ -8,6 +7,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from rl_envs.gridworld import GridWorld  # noqa: E402
+
+DEMOS = 200
+HORIZON = 20
+ITERS = 500
+LR = 0.5
+SEED = 0
 
 
 def value_iteration(P, R, gamma, tol=1e-8):
@@ -67,25 +72,14 @@ def maxent_irl(env, demos, horizon, n_iters, lr):
     return theta, np.abs(mu_expert - mu).sum()
 
 
-def parse_args():
-    p = argparse.ArgumentParser()
-    p.add_argument("--demos", type=int, default=200)
-    p.add_argument("--horizon", type=int, default=20)
-    p.add_argument("--iters", type=int, default=500)
-    p.add_argument("--lr", type=float, default=0.5)
-    p.add_argument("--seed", type=int, default=0)
-    return p.parse_args()
-
-
-if __name__ == "__main__":
+def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    args = parse_args()
     env = GridWorld()
-    rng = np.random.default_rng(args.seed)
+    rng = np.random.default_rng(SEED)
 
     expert_pi = value_iteration(env.P, env.R, env.gamma)
-    demos = sample_demos(env, expert_pi, args.demos, args.horizon, rng)
-    theta, svf_gap = maxent_irl(env, demos, args.horizon, args.iters, args.lr)
+    demos = sample_demos(env, expert_pi, DEMOS, HORIZON, rng)
+    theta, svf_gap = maxent_irl(env, demos, HORIZON, ITERS, LR)
 
     r = np.append(theta, 0.0)
     learned_pi = value_iteration(env.P, np.repeat(r[:, None], env.nA, axis=1), env.gamma)
@@ -96,3 +90,7 @@ if __name__ == "__main__":
     env.render_values(r, "learned reward")
     env.render_policy(expert_pi, "expert pi")
     env.render_policy(learned_pi, "pi from learned reward")
+
+
+if __name__ == "__main__":
+    main()
