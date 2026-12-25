@@ -22,9 +22,6 @@ python lessons/06_maxent_irl/maxent.py
 
 python lessons/07_trpo/trpo_cartpole.py
 python lessons/08_ppo/ppo_clip_cartpole.py
-
-python lessons/09_ddpg/ddpg_pendulum.py
-python lessons/10_sac/sac_pendulum.py
 ```
 
 ## Kết quả (trung bình 3 seed)
@@ -36,8 +33,6 @@ python lessons/10_sac/sac_pendulum.py
 | [02](lessons/02_reinforce/) | REINFORCE | CartPole | 500.0 / 500 (10 ván; trước khi học: 35.4) | 3/3 |
 | [07](lessons/07_trpo/) | TRPO (policy tuyến tính) | CartPole | 456.2 / 500 (ngẫu nhiên: 21.0) | 2/3 |
 | [08](lessons/08_ppo/) | PPO-Clip | CartPole | 442.8 / 500 (10 ván; trước khi học: 22.8) | 2/3 |
-| [09](lessons/09_ddpg/) | DDPG | Pendulum | −109.7 / 0 (10 ván; trước khi học: −1333.6) | 3/3 (≥ −150) |
-| [10](lessons/10_sac/) | SAC | Pendulum | −109.1 / 0 (10 ván; trước khi học: −1326.1) | 3/3 (≥ −150) |
 
 ## Kết quả dạng bảng (GridWorld 3×4, noise 0.2, γ 0.9)
 

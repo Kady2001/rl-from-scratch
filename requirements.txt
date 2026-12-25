@@ -1,7 +1,7 @@
 --extra-index-url https://download.pytorch.org/whl/cu130
 
 numpy        # tính toán mảng, dùng cho thuật toán dạng bảng (Bandit, DP, MC, TD)
-torch==2.14.1+cu130  # neural network + autograd cho deep RL (DQN, PPO, SAC, ...)
+torch==2.14.1+cu130  # neural network + autograd cho deep RL (DQN, REINFORCE, PPO)
                      # ghim "+cu130" để pip không lấy nhầm bản chỉ-CPU mới hơn trên PyPI
-gymnasium    # env CartPole-v1, Pendulum-v1
+gymnasium    # env CartPole-v1
 scipy        # linprog cho bài Linear Programming
