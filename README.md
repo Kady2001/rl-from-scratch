@@ -11,11 +11,7 @@ pip install -r requirements.txt
 ## Chạy
 
 ```bash
-python lessons/01_dqn/dqn.py --algo dqn ddqn --seeds 0 1 2
-python lessons/01_dqn/plot.py
-
-python lessons/01_dqn_cartpole/dqn.py --algo dqn ddqn --seeds 0 1 2
-python lessons/01_dqn_cartpole/plot.py
+python lessons/01_dqn/dqn.py
 
 python lessons/02_reinforce/reinforce.py --seeds 0 1 2
 python lessons/02_reinforce/plot.py
@@ -36,10 +32,8 @@ python lessons/10_sac/sac_pendulum.py
 
 | Bài | Thuật toán | Env | Return đánh giá cuối | Số seed đạt mức tối đa |
 |---|---|---|---|---|
-| [01](lessons/01_dqn/) | DQN | PointNav | 19.50 (tới đích 100%) | 3/3 |
-| [01](lessons/01_dqn/) | Double DQN | PointNav | 19.44 (tới đích 100%) | 3/3 |
-| [01b](lessons/01_dqn_cartpole/) | DQN | CartPole | 252.3 / 500 | 2/3 |
-| [01b](lessons/01_dqn_cartpole/) | Double DQN | CartPole | 487.0 / 500 | 3/3 |
+| [01](lessons/01_dqn/) | DQN | CartPole | 364.5 / 500 (10 ván; trước khi học: 35.4) | 2/3 |
+| [01](lessons/01_dqn/) | Double DQN | CartPole | 321.4 / 500 (10 ván; trước khi học: 35.4) | 1/3 |
 | [02](lessons/02_reinforce/) | REINFORCE | CartPole | 381.5 / 500 | 3/3 |
 | [07](lessons/07_trpo/) | TRPO (policy tuyến tính) | CartPole | 456.2 / 500 (ngẫu nhiên: 21.0) | 2/3 |
 | [08](lessons/08_ppo/) | PPO-Clip | CartPole | 442.8 / 500 (10 ván; trước khi học: 22.8) | 2/3 |

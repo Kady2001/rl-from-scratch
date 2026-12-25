@@ -1,16 +1,16 @@
-# 01. DQN / Double DQN (PointNav)
+# 01. DQN / Double DQN (CartPole)
 
 ```bash
-python lessons/01_dqn/dqn.py --algo dqn ddqn --seeds 0 1 2
-python lessons/01_dqn/plot.py
+python lessons/01_dqn/dqn.py
 ```
 
-![learning curve](learning_curve.png)
+Đổi `DOUBLE = True` để chạy Double DQN. Mạng 4-128-128-2, 100 000 bước, buffer 50 000, batch 128, lr 5e-4, γ 0.99, ε 1 → 0.05 trong 20 000 bước, target cập nhật mỗi 500 bước, Huber loss, clip gradient 10. Đánh giá greedy trên 10 ván mỗi 5 000 bước:
 
-3 seed, 100k bước, đánh giá greedy trên 20 đích cố định:
-
-| | Tới đích | Return | Số bước | Q(s₀) dự đoán | Return thật (chiết khấu) |
-|---|---|---|---|---|---|
-| Bộ điều khiển viết tay | 100% | 19.24 | 22.5 | | 16.24 |
-| DQN | 100% | 19.50 | 20.3 | 16.71 | 16.64 |
-| Double DQN | 100% | 19.44 | 20.8 | 16.63 | 16.55 |
+| | Seed | Lần đầu đạt 500 | Điểm cuối | Q(s₀) dự đoán lớn nhất (tối đa thật 99.34) |
+|---|---|---|---|---|
+| DQN | 0 | 70k bước | 500.0 | 95.86 |
+| DQN | 1 | 65k bước | 93.6 | 94.07 |
+| DQN | 2 | 50k bước | 500.0 | 142.22 |
+| Double DQN | 0 | 65k bước | 348.4 | 92.53 |
+| Double DQN | 1 | 75k bước | 115.8 | 95.12 |
+| Double DQN | 2 | 65k bước | 500.0 | 93.56 |
