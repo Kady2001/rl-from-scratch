@@ -2,8 +2,9 @@
 
 ```bash
 python lessons/03_value_iteration/value_iteration.py
-python lessons/03_value_iteration/value_iteration.py --noise 0.2 --gamma 0.9 --living-reward -0.04
 ```
+
+Đổi `NOISE`, `GAMMA`, `LIVING_REWARD` đầu file để thử cấu hình khác.
 
 GridWorld 3×4, dừng khi max|ΔV| < 1e-8:
 
