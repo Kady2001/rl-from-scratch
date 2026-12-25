@@ -3,6 +3,5 @@
 numpy        # tính toán mảng, dùng cho thuật toán dạng bảng (Bandit, DP, MC, TD)
 torch==2.14.1+cu130  # neural network + autograd cho deep RL (DQN, PPO, SAC, ...)
                      # ghim "+cu130" để pip không lấy nhầm bản chỉ-CPU mới hơn trên PyPI
-matplotlib   # vẽ learning curve, vẽ GridWorld và đường đi của agent
-gymnasium    # env CartPole-v1
+gymnasium    # env CartPole-v1, Pendulum-v1
 scipy        # linprog cho bài Linear Programming

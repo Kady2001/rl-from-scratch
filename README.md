@@ -13,8 +13,7 @@ pip install -r requirements.txt
 ```bash
 python lessons/01_dqn/dqn.py
 
-python lessons/02_reinforce/reinforce.py --seeds 0 1 2
-python lessons/02_reinforce/plot.py
+python lessons/02_reinforce/reinforce.py
 
 python lessons/03_value_iteration/value_iteration.py
 python lessons/04_policy_iteration/policy_iteration.py
@@ -34,7 +33,7 @@ python lessons/10_sac/sac_pendulum.py
 |---|---|---|---|---|
 | [01](lessons/01_dqn/) | DQN | CartPole | 364.5 / 500 (10 ván; trước khi học: 35.4) | 2/3 |
 | [01](lessons/01_dqn/) | Double DQN | CartPole | 321.4 / 500 (10 ván; trước khi học: 35.4) | 1/3 |
-| [02](lessons/02_reinforce/) | REINFORCE | CartPole | 381.5 / 500 | 3/3 |
+| [02](lessons/02_reinforce/) | REINFORCE | CartPole | 500.0 / 500 (10 ván; trước khi học: 35.4) | 3/3 |
 | [07](lessons/07_trpo/) | TRPO (policy tuyến tính) | CartPole | 456.2 / 500 (ngẫu nhiên: 21.0) | 2/3 |
 | [08](lessons/08_ppo/) | PPO-Clip | CartPole | 442.8 / 500 (10 ván; trước khi học: 22.8) | 2/3 |
 | [09](lessons/09_ddpg/) | DDPG | Pendulum | −109.7 / 0 (10 ván; trước khi học: −1333.6) | 3/3 (≥ −150) |
